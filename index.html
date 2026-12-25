@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ÔN TẬP KIỂM TRA CUỐI KÌ 1 - HOÁ 11 - Hàm Tân - Master Thượng</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="logo-svg" aria-hidden="true">
+          <svg viewBox="0 0 120 48" width="84" height="34" fill="none" stroke="#f59e0b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8h12M20 8v10l-10 20a4 4 0 0 0 3.6 5.8h20.8A4 4 0 0 0 38 38L28 18V8" />
+            <line x1="14" y1="30" x2="34" y2="30" />
+            <circle cx="23" cy="36" r="1.8" fill="#f59e0b" stroke="none"/>
+            <circle cx="26" cy="4" r="2" fill="#f59e0b" stroke="none"/>
+            <polygon points="74,10 92,10 101,24 92,38 74,38 65,24" />
+            <line x1="56" y1="24" x2="65" y2="24" />
+            <line x1="101" y1="24" x2="110" y2="24" />
+            <circle cx="112" cy="24" r="2.2" fill="#f59e0b" stroke="none"/>
+          </svg>
+        </div>
+        <div>
+          <h1>ÔN TẬP KIỂM TRA CUỐI KÌ 1 - HOÁ 11 - Hàm Tân - Master Thượng</h1>
+          <p class="subtitle">Trường THPT Hàm Tân • Hướng dẫn ôn tập cuối kì 1 Hoá học 11</p>
+        </div>
+      </div>
+      <div id="timer-box" class="timer-box hidden">
+        <span>Thời gian:</span>
+        <strong id="timer-display">45:00</strong>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="home-view" class="card">
+      <h2>Chọn đề minh hoạ ôn tập</h2>
+      <p class="lead">Bộ gồm 3 đề minh hoạ cuối kì 1 Hoá học 11, giữ nguyên định dạng chỉ số trên/dưới (<sup>sup</sup>, <sub>sub</sub>), công thức hoá học, bảng số liệu và hình vẽ thí nghiệm / phổ MS bằng SVG sắc nét.</p>
+
+      <div class="mode-toggle">
+        <label class="mode-option">
+          <input type="radio" name="mode" value="practice" checked />
+          <span><strong>Chế độ Tự luyện</strong> (không giới hạn thời gian)</span>
+        </label>
+        <label class="mode-option">
+          <input type="radio" name="mode" value="exam" />
+          <span><strong>Chế độ Thi thử</strong> (tính giờ 45 phút)</span>
+        </label>
+      </div>
+
+      <div id="exam-grid" class="exam-grid"></div>
+
+      <div class="tips-box">
+        <h3>Hướng dẫn làm bài</h3>
+        <ul>
+          <li><strong>Phần I (3,0 điểm):</strong> 12 câu trắc nghiệm nhiều phương án lựa chọn (0,25 điểm/câu).</li>
+          <li><strong>Phần II (2,0 điểm):</strong> 2 câu Đúng – Sai (4 ý a, b, c, d mỗi câu; tối đa 1,0 điểm/câu).</li>
+          <li><strong>Phần III (2,0 điểm):</strong> 4 câu trả lời ngắn (0,5 điểm/câu). Nhập số (dấu phẩy hoặc dấu chấm đều được).</li>
+          <li><strong>Phần IV (3,0 điểm):</strong> Tự luận. Tự làm ra giấy rồi nhấn <strong>Xem đáp án / Hướng dẫn giải</strong> để đối chiếu.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="quiz-view" class="hidden">
+      <div class="toolbar card">
+        <button id="btn-back" class="btn btn-secondary">← Quay lại chọn đề</button>
+        <div class="toolbar-title">
+          <strong id="current-exam-title"></strong>
+          <span id="current-mode-badge" class="badge"></span>
+        </div>
+        <button id="btn-submit-top" class="btn btn-primary">Nộp bài &amp; Chấm điểm</button>
+      </div>
+
+      <div id="result-banner" class="card result-banner hidden">
+        <h2>Kết quả bài làm</h2>
+        <div class="score-grid">
+          <div class="score-item">
+            <span class="score-label">Phần I</span>
+            <strong id="score-p1">0</strong>
+          </div>
+          <div class="score-item">
+            <span class="score-label">Phần II</span>
+            <strong id="score-p2">0</strong>
+          </div>
+          <div class="score-item">
+            <span class="score-label">Phần III</span>
+            <strong id="score-p3">0</strong>
+          </div>
+          <div class="score-item total">
+            <span class="score-label">Tổng trắc nghiệm</span>
+            <strong id="score-total">0 / 7,0</strong>
+          </div>
+        </div>
+        <p class="score-note">* Phần IV (Tự luận - 3,0 điểm) học sinh tự đối chiếu với đáp án mẫu bên dưới.</p>
+        <div class="result-actions">
+          <button id="btn-retry" class="btn btn-secondary">Làm lại đề này</button>
+          <button id="btn-home" class="btn btn-primary">Chọn đề khác</button>
+        </div>
+      </div>
+
+      <div id="questions-container"></div>
+
+      <div class="submit-footer card">
+        <button id="btn-submit-bottom" class="btn btn-primary btn-lg">Nộp bài &amp; Xem đáp án</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 ÔN TẬP KIỂM TRA CUỐI KÌ 1 - HOÁ 11 - Hàm Tân - Master Thượng • GitHub Pages</p>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
